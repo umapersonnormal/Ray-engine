@@ -16,6 +16,18 @@ superfícies molhadas e poças, e pós-processamento cinematográfico (TAA, bloo
 > Minecraft com o Iris** neste ambiente (sem GPU e sem acesso aos servidores da Mojang/Modrinth). Veja
 > [docs/LIMITATIONS.md](docs/LIMITATIONS.md) antes de publicar.
 
+Resultados dos testes (14 cenários × 3 perfis + Nether/End, 0 NaN/Inf, cintilação média ≤ 1,3/255):
+[docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) · comparação de perfis:
+[docs/screenshots/profiles_comparison.jpg](docs/screenshots/profiles_comparison.jpg)
+
+| | |
+|---|---|
+| ![](docs/screenshots/02_forest_godrays.jpg) | ![](docs/screenshots/03_lake_reflections.jpg) |
+| ![](docs/screenshots/06_house_lights_night.jpg) | ![](docs/screenshots/07_sunrise.jpg) |
+| ![](docs/screenshots/12_wet_surfaces.jpg) | ![](docs/screenshots/09_night_moon.jpg) |
+
+*(Renderizado pelo harness com texturas procedurais de teste, não com as texturas do Minecraft.)*
+
 ## Instalação
 
 1. Instale o **Fabric Loader** para 1.21.11, o **Sodium** e o **Iris** compatíveis com 1.21.11.
