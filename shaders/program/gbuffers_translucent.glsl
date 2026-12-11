@@ -19,7 +19,7 @@
 
 #include "/lib/jitter.glsl"
 
-in vec4 mc_Entity;
+in vec3 mc_Entity;
 in vec4 at_tangent;
 
 out vec2 texcoord;

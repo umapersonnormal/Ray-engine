@@ -80,7 +80,7 @@ def main():
         if k not in in_screens:
             errors.append(f"option {k} is not reachable from any screen")
     # lang
-    for lang in ("en_US", "pt_BR"):
+    for lang in ("en_us", "pt_br"):
         keys = {}
         for line in irispack.read(os.path.join(S, "lang", f"{lang}.lang")).splitlines():
             if "=" in line:
@@ -110,6 +110,10 @@ def main():
                 if not os.path.exists(os.path.join(d, f"{n}.{ext}")):
                     errors.append(f"{folder or 'root'}: {n}.{ext} missing")
             src = irispack.load_program(folder, n, "fsh", {})
+            # Iris reads RENDERTARGETS/DRAWBUFFERS from the program text: exactly one per program
+            nrt = len(re.findall(r"/\*\s*(RENDERTARGETS|DRAWBUFFERS)\s*:", src))
+            if nrt != 1 and n != "final":
+                errors.append(f"{folder or 'root'}/{n}: {nrt} RENDERTARGETS/DRAWBUFFERS directives (need exactly 1)")
             if n.startswith(("composite", "deferred", "prepare")):
                 for t in irispack.render_targets(src):
                     if t not in fmt:

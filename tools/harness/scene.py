@@ -42,6 +42,8 @@ class Scene:
         self.center_depth = 0.99
         self.has_shadows = True
         self.world_info = None
+        self.extras = False
+        self.entity_color = (0.0, 0.0, 0.0, 0.0)
 
     def eye_info(self, world, sky, block):
         x, y, z = [int(math.floor(c)) for c in self.camera_pos]
@@ -138,6 +140,12 @@ def under_canopy(world, x0, z0, r=30):
     return clearing(world, x0, z0)
 
 
+def _extra(sc, entity_color=(0.0, 0.0, 0.0, 0.0)):
+    sc.extras = True
+    sc.entity_color = entity_color
+    return sc
+
+
 def scenes(info, world=None):
     hx, hy, hz = info["house"]
     f1 = clearing(world, 40, 150) if world is not None else (40, 76, 150)
@@ -169,6 +177,12 @@ def scenes(info, world=None):
               desc="Sun after rain: wet darkened materials, puddle reflections"),
         Scene("14_underwater", (96.5, 60.5, 112.5), (110, 66, 100), 0.27,
               desc="Extra: camera under water - Snell's window, total internal reflection, shafts"),
+        _extra(Scene("15_extras_night", (hx + 1.5, hy + 3.2, hz + 17.5), (hx + 1, hy + 0.5, hz + 4), 0.66,
+                     held_light=14, moon_phase=0,
+                     desc="Extra: lava light, beacon beam, particles, entity with glowing eyes, hand + torch, "
+                          "held stained glass, block outline and cracks")),
+        _extra(Scene("16_extras_day", (hx + 1.5, hy + 3.2, hz + 17.5), (hx + 1, hy + 0.5, hz + 4), 0.22,
+                     desc="Extra: same objects by day, entity hurt flash (entityColor)"), (1.0, 0.0, 0.0, 0.35)),
         Scene("13_cloudscape", (90, 80, 150), (140, 105, 120), 0.17,
               desc="Extra: volumetric cumulus clouds in the afternoon sky"),
     ]

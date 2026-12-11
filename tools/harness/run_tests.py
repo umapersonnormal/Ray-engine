@@ -49,7 +49,7 @@ def load_world(cache):
     world, h, info = W.generate_world()
     sky, block = W.compute_light(world)
     mesh = W.build_mesh(world, sky, block)
-    info = {"house": info["house"], "sea": info["sea"]}
+    info = {k: v for k, v in info.items() if k != "trees"}
     np.savez(cache, world=world, sky=sky, block=block, info=np.array(info, dtype=object),
              solid=np.array(mesh["solid"], dtype=object), trans=np.array(mesh["translucent"], dtype=object))
     print(f"world generated in {time.time() - t:.1f}s: {len(mesh['solid']['pos']) // 3} solid tris, "
@@ -74,6 +74,7 @@ def main():
     ap.add_argument("--out", default="test-results")
     ap.add_argument("--scenes", default="")
     ap.add_argument("--dump", action="store_true")
+    ap.add_argument("--append", action="store_true", help="merge into an existing report.json")
     ap.add_argument("--dimension", default="", help="'' (overworld), world-1 (nether), world1 (end)")
     ap.add_argument("--set", default="", help="extra options NAME=VALUE,NAME2,!NAME3")
     args = ap.parse_args()
@@ -108,11 +109,17 @@ def main():
         pipe.timings = {}
         trans_mesh = Mesh(sort_translucent(trans, sc.camera_pos))
         weather = Mesh(weather_mesh(sc.camera_pos, 0.0, "snow" if sc.snow else "rain")) if sc.rain > 0 else None
+        extras = None
+        if sc.extras:
+            import extras as X
+            ex = X.build(info, world, sc.camera_pos, sc.target, sc.eye[0] // 16, sc.eye[1] // 16)
+            ex["entity_color"] = sc.entity_color
+            extras = ex
         frames = []
         t0 = time.time()
         for f in range(args.frames):
             pipe.dump = os.path.join(args.out, "dump_" + sc.name) if (args.dump and f == args.frames - 1) else None
-            pipe.render(sc, [solid_mesh], [trans_mesh], weather)
+            pipe.render(sc, [solid_mesh], [trans_mesh], weather, extras)
             if f >= args.frames - 6:
                 frames.append(pipe.read_output().astype(np.float32))
         elapsed = time.time() - t0
@@ -130,7 +137,12 @@ def main():
         }
         print(f"  {sc.name}: {elapsed:.1f}s, mean {img.mean():.1f}, flicker {np.mean(diffs):.2f}, NaN/Inf {nan}")
         sys.stdout.flush()
-    with open(os.path.join(args.out, "report.json"), "w") as fh:
+    path = os.path.join(args.out, "report.json")
+    if args.append and os.path.exists(path):
+        old = json.load(open(path))
+        old["scenes"].update(report["scenes"])
+        report = old
+    with open(path, "w") as fh:
         json.dump(report, fh, indent=2)
 
 

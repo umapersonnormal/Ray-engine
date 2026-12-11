@@ -95,7 +95,7 @@ vec4 proceduralSpecular(int id, vec3 albedo, float lumaContrast) {
     else if (id == MAT_ORE)         { float speck = smoothstep(0.08, 0.25, lumaContrast); rough = mix(0.75, 0.25, speck); f0 = mix(0.04, 0.10, speck); }
     else if (id == MAT_SLIME)       { rough = 0.15; sss = 0.6; }
     else if (id == MAT_METAL)       { metal = 1.0; rough = 0.30 + saturate(0.25 - lumaContrast * 0.6); }
-    else if (id == MAT_LAVA)        { rough = 0.6; emission = 1.0; }
+    else if (id == MAT_LAVA)        { rough = 0.6; emission = 0.30 + 0.45 * smoothstep(0.35, 0.85, luma); } // crust darker than the molten cracks
     else if (id == MAT_LIGHT)       { rough = 0.5; emission = 0.35 + 0.65 * smoothstep(0.2, 0.7, luma); }
     else if (id == MAT_TORCH)       { emission = smoothstep(0.45, 0.75, maxOf(albedo)) ; rough = 0.7; }
     else if (id == MAT_FIRE)        { emission = 1.0; }

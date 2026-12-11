@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates shaders/lang/en_US.lang and pt_BR.lang (option names, comments, screens, profiles)."""
+"""Generates shaders/lang/en_us.lang and pt_br.lang (option names, comments, screens, profiles)."""
 import os
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "shaders", "lang")
@@ -146,6 +146,7 @@ def write(lang, idx):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    write("en_US", 0)
-    write("pt_BR", 1)
+    # Minecraft language codes are lowercase (en_us, pt_br); OptiFine's example is lang/en_us.lang
+    write("en_us", 0)
+    write("pt_br", 1)
     print("lang files written")

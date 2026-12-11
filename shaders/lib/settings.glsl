@@ -161,4 +161,64 @@ const float eyeBrightnessHalflife = 8.0;
 const float centerDepthHalflife = 1.5;
 const float ambientOcclusionLevel = 1.0;
 
+/* OptiFine/Iris only expose a boolean option when an #ifdef for it is in the same file. */
+#ifdef CONTACT_SHADOWS
+#endif
+#ifdef COLORED_SHADOWS
+#endif
+#ifdef CLOUD_SHADOWS
+#endif
+#ifdef SSGI
+#endif
+#ifdef HANDHELD_LIGHT
+#endif
+#ifdef SUBSURFACE_SCATTERING
+#endif
+#ifdef GENERATED_NORMALS
+#endif
+#ifdef SPECULAR_REFLECTIONS
+#endif
+#ifdef RAIN_PUDDLES
+#endif
+#ifdef SNOW_SPARKLES
+#endif
+#ifdef SSR
+#endif
+#ifdef REFLECTED_CLOUDS
+#endif
+#ifdef WATER_WAVES
+#endif
+#ifdef WATER_CAUSTICS
+#endif
+#ifdef WATER_REFRACTION
+#endif
+#ifdef WATER_USE_BIOME_COLOR
+#endif
+#ifdef RAIN_RIPPLES
+#endif
+#ifdef VOLUMETRIC_LIGHT
+#endif
+#ifdef VL_NOISE
+#endif
+#ifdef BORDER_FOG
+#endif
+#ifdef VOLUMETRIC_CLOUDS
+#endif
+#ifdef STARS
+#endif
+#ifdef WAVING_PLANTS
+#endif
+#ifdef WAVING_LEAVES
+#endif
+#ifdef TAA
+#endif
+#ifdef BLOOM
+#endif
+#ifdef AUTO_EXPOSURE
+#endif
+#ifdef DEPTH_OF_FIELD
+#endif
+#ifdef MOTION_BLUR
+#endif
+
 #endif

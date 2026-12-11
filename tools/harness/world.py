@@ -14,9 +14,9 @@ ATLAS = T * ATLAS_TILES
 
 # ---------------------------------------------------------------- blocks
 AIR, GRASS, DIRT, STONE, SAND, WATER, LOG, LEAVES, PLANKS, COBBLE, GLASS, TORCH, GLOWSTONE, SNOW, ICE, \
-    TALLGRASS, IRON, BRICKS, FLOWER, GRAVEL, STAINED = range(21)
+    TALLGRASS, IRON, BRICKS, FLOWER, GRAVEL, STAINED, LAVA = range(22)
 
-OPAQUE = {GRASS, DIRT, STONE, SAND, LOG, PLANKS, COBBLE, GLOWSTONE, SNOW, IRON, BRICKS, GRAVEL}
+OPAQUE = {GRASS, DIRT, STONE, SAND, LOG, PLANKS, COBBLE, GLOWSTONE, SNOW, IRON, BRICKS, GRAVEL, LAVA}
 CUTOUT_CUBE = {LEAVES}
 CROSS = {TALLGRASS, FLOWER, TORCH}
 TRANSLUCENT = {WATER, GLASS, ICE, STAINED}
@@ -24,13 +24,14 @@ TRANSLUCENT = {WATER, GLASS, ICE, STAINED}
 # material ids (mc_Entity.x) - must match block.properties / materials.glsl
 MAT = {GRASS: 10020, DIRT: 10019, STONE: 10017, SAND: 10016, WATER: 10008, LOG: 10018, LEAVES: 10004,
        PLANKS: 10018, COBBLE: 10017, GLASS: 10014, TORCH: 10011, GLOWSTONE: 10010, SNOW: 10021, ICE: 10013,
-       TALLGRASS: 10001, IRON: 10015, BRICKS: 10017, FLOWER: 10001, GRAVEL: 10016, STAINED: 10028}
-EMIT = {TORCH: 14, GLOWSTONE: 15}
+       TALLGRASS: 10001, IRON: 10015, BRICKS: 10017, FLOWER: 10001, GRAVEL: 10016, STAINED: 10028, LAVA: 10009}
+EMIT = {TORCH: 14, GLOWSTONE: 15, LAVA: 15}
 
 # tile indices in the atlas
 TILE = dict(grass_top=0, grass_side=1, dirt=2, stone=3, sand=4, water=5, log_side=6, log_top=7, leaves=8,
             planks=9, cobble=10, glass=11, torch=12, glowstone=13, snow=14, ice=15, tallgrass=16, iron=17,
-            bricks=18, flower=19, gravel=20, stained=21, rain=22)
+            bricks=18, flower=19, gravel=20, stained=21, rain=22, lava=23, flame=24, smoke=25, crack=26,
+            skin=27, eyes=28, beam=29, sleeve=30)
 
 
 def block_tiles(b):
@@ -39,7 +40,7 @@ def block_tiles(b):
          SAND: ("sand",) * 3, WATER: ("water",) * 3, LOG: ("log_top", "log_side", "log_top"),
          LEAVES: ("leaves",) * 3, PLANKS: ("planks",) * 3, COBBLE: ("cobble",) * 3, GLASS: ("glass",) * 3,
          GLOWSTONE: ("glowstone",) * 3, SNOW: ("snow",) * 3, ICE: ("ice",) * 3, IRON: ("iron",) * 3,
-         BRICKS: ("bricks",) * 3, GRAVEL: ("gravel",) * 3, STAINED: ("stained",) * 3,
+         BRICKS: ("bricks",) * 3, LAVA: ("lava",) * 3, GRAVEL: ("gravel",) * 3, STAINED: ("stained",) * 3,
          TALLGRASS: ("tallgrass",) * 3, FLOWER: ("flower",) * 3, TORCH: ("torch",) * 3}[b]
     return tuple(TILE[x] for x in m)
 
@@ -142,6 +143,35 @@ def make_atlas(seed=7):
         for k in range(6):
             rn[(y0 + k) % T, x] = (0.8, 0.85, 0.95, 0.6)
     put("rain", rn)
+    lv2 = rgb((0.95, 0.42, 0.08), 0.35)
+    lv2[rng.random((T, T)) > 0.8, :3] = (1.0, 0.85, 0.35)
+    put("lava", lv2)
+    fl2 = np.zeros((T, T, 4), np.float32)
+    rr = np.sqrt((xx - 7.5) ** 2 + ((yy - 9.0) * 0.7) ** 2)
+    fl2[rr < 6] = (1.0, 0.75, 0.30, 1.0)
+    fl2[rr < 3] = (1.0, 0.95, 0.70, 1.0)
+    put("flame", fl2)
+    sm = np.zeros((T, T, 4), np.float32)
+    sm[..., :3] = 0.35
+    sm[..., 3] = np.clip(1 - np.sqrt((xx - 7.5) ** 2 + (yy - 7.5) ** 2) / 7.5, 0, 1) * 0.6
+    put("smoke", sm)
+    ck = np.zeros((T, T, 4), np.float32)
+    ck[..., :3] = 1.0
+    ck[..., 3] = 1.0
+    for _ in range(5):
+        x, y = rng.integers(0, T, 2)
+        for k in range(8):
+            ck[(y + k) % T, (x + (k * 3) // 4) % T, :3] = 0.25
+    put("crack", ck)
+    put("skin", rgb((0.33, 0.52, 0.30), 0.15))
+    ey = np.zeros((T, T, 4), np.float32)
+    ey[6:8, 3:6] = (1.0, 0.2, 0.2, 1.0)
+    ey[6:8, 10:13] = (1.0, 0.2, 0.2, 1.0)
+    put("eyes", ey)
+    bm = np.ones((T, T, 4), np.float32)
+    bm[..., :3] = (0.75, 0.95, 1.0)
+    put("beam", bm)
+    put("sleeve", rgb((0.20, 0.35, 0.65), 0.1))
     # convert sRGB -> stored as 8-bit sRGB values
     return (np.clip(atlas, 0, 1) * 255 + 0.5).astype(np.uint8)
 
@@ -268,7 +298,16 @@ def generate_world(seed=3):
     w[hx + 6, base + 4, hz + 3] = GLOWSTONE
     w[hx + 3, base + 2, hz + 7] = TORCH if w[hx + 3, base + 2, hz + 7] == AIR else w[hx + 3, base + 2, hz + 7]
     w[hx + 5, base, hz + 8] = TORCH
-    return w, h, {"house": (hx, base, hz), "trees": trees, "sea": sea}
+    # lava pool and a beacon base next to the house (extra test scenes)
+    for x in range(hx - 9, hx - 4):
+        for z in range(hz + 2, hz + 6):
+            top = h[x, z]
+            w[x, top - 1, z] = LAVA
+            w[x, top - 2, z] = STONE
+            w[x, top:top + 3, z] = 0
+    w[hx + 13, base - 1, hz + 3] = IRON
+    return w, h, {"house": (hx, base, hz), "trees": trees, "sea": sea,
+                  "lava": (hx - 7, int(h[hx - 7, hz + 3]), hz + 3), "beacon": (hx + 13, base, hz + 3)}
 
 
 def compute_light(w):

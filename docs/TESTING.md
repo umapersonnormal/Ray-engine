@@ -8,7 +8,7 @@ sem verificação, foram montados três níveis de teste automatizados, todos re
 
 - 100 opções do menu: todo valor usado nos perfis PERFORMANCE/HIGH/ULTRA existe na lista de valores da opção;
   os valores padrão são exatamente o perfil HIGH; todas as opções estão acessíveis por alguma tela.
-- Todas as opções e telas têm nome em `pt_BR.lang` e `en_US.lang`; não há chaves órfãs.
+- Todas as opções e telas têm nome em `pt_br.lang` e `en_us.lang`; não há chaves órfãs.
 - Ids de `block.properties` dentro do intervalo decodificado pelos shaders.
 - Todos os programas existem com `.vsh` e `.fsh` nas três dimensões; todo buffer escrito por
   deferred/composite tem formato declarado.
@@ -50,13 +50,21 @@ Minecraft, iluminação suave + AO por vértice, e texturas procedurais 16×16 (
 
 Cenários: os 12 obrigatórios (floresta ao sol, raios volumétricos na floresta, lago com reflexos, oceano, caverna
 escura, casa com luz artificial à noite, nascer do sol, pôr do sol, noite com lua, chuva, neve, superfícies
-molhadas) + 3 extras (nuvens, câmera submersa, e as dimensões Nether/End rodadas com `--dimension`).
+molhadas) + extras: nuvens, câmera submersa, as dimensões Nether/End (`--dimension`) e dois cenários
+(`15_extras_night`, `16_extras_day`) que exercitam os programas que o mundo voxel sozinho não alcança —
+entidade com flash de dano (`gbuffers_entities`/`entityColor`), olhos emissivos (`gbuffers_spidereyes`, blend
+aditivo), feixe de beacon (`gbuffers_beaconbeam`), rachadura de quebra (`gbuffers_damagedblock`, blend
+multiplicativo do vanilla), contorno de bloco (`gbuffers_basic`, linhas), partículas (`gbuffers_textured`),
+mão com tocha (`gbuffers_hand`, profundidade comprimida por 0,125 como no Minecraft) e vidro na mão
+(`gbuffers_hand_water`), além de uma piscina de lava. Um teste determinístico confirma que cada um desses
+programas altera pixels da imagem (foi assim que se encontrou o `RENDERTARGETS` duplicado).
 
 ### Limites do harness
 
 - As texturas e o mundo são sintéticos; a aparência no jogo real depende das texturas do resource pack.
 - A chuva/neve do harness usa um quad com textura própria, não a textura e animação do vanilla.
-- Não há entidades, mão do jogador nem partículas no mundo de teste.
+- Entidades, mão e partículas do teste são caixas/quads simples, não modelos e animações do jogo;
+  `gbuffers_armor_glint` só foi compilado, não renderizado.
 - Comportamentos do Iris não documentados que o harness assume estão listados em
   [LIMITATIONS.md](LIMITATIONS.md).
 

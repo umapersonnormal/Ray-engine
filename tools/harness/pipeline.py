@@ -151,7 +151,8 @@ class Program:
 class Mesh:
     """Legacy (compatibility profile) vertex arrays: built-in + generic attributes."""
 
-    def __init__(self, arrays):
+    def __init__(self, arrays, primitive=GL.GL_TRIANGLES):
+        self.primitive = primitive
         self.count = len(arrays["pos"])
         self.vbos = {}
         for k, a in arrays.items():
@@ -187,7 +188,7 @@ class Mesh:
                 GL.glEnableVertexAttribArray(loc)
                 GL.glVertexAttribPointer(loc, n, GL.GL_FLOAT, GL.GL_FALSE, 0, None)
                 enabled.append(loc)
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, self.count)
+        GL.glDrawArrays(self.primitive, 0, self.count)
         for loc in enabled:
             GL.glDisableVertexAttribArray(loc)
         for unit in (0, 1):
@@ -357,7 +358,7 @@ class Pipeline:
             GL.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR)
 
     def geometry(self, prog, meshes, U, modelview, projection, blend=False, size=None, targets=None, depth=None,
-                 cull=False):
+                 cull=False, blend_func=None):
         tex = targets if targets is not None else [self.ctex[n][0] for n in prog.targets]
         self.attach(tex, depth if depth is not None else self.depth0, size)
         GL.glEnable(GL.GL_DEPTH_TEST)
@@ -372,7 +373,10 @@ class Pipeline:
             GL.glDisable(GL.GL_CULL_FACE)
         if blend:
             GL.glEnable(GL.GL_BLEND)
-            GL.glBlendFuncSeparate(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA, GL.GL_ONE, GL.GL_ONE_MINUS_SRC_ALPHA)
+            if blend_func:
+                GL.glBlendFunc(*blend_func)
+            else:
+                GL.glBlendFuncSeparate(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA, GL.GL_ONE, GL.GL_ONE_MINUS_SRC_ALPHA)
         else:
             GL.glDisable(GL.GL_BLEND)
         self.set_uniforms(prog, U)
@@ -407,7 +411,8 @@ class Pipeline:
         GL.glCopyImageSubData(src, GL.GL_TEXTURE_2D, 0, 0, 0, 0, dst, GL.GL_TEXTURE_2D, 0, 0, 0, 0, w, h, 1)
 
     # -------------------------------------------------------------- frame
-    def render(self, scene, solid, translucent, weather=None):
+    def render(self, scene, solid, translucent, weather=None, extras=None):
+        extras = extras or {}
         P = self.programs
         U = scene.uniforms(self)
         timing = {}
@@ -456,8 +461,27 @@ class Pipeline:
         GL.glClear(GL.GL_DEPTH_BUFFER_BIT)
         mv = U["gbufferModelView"] @ translate(-np.array(scene.camera_pos))
         self.geometry(P["gbuffers_terrain"], solid, U, mv, U["gbufferProjection"])
+        # Minecraft/Iris: hand geometry uses its own projection with depth compressed by
+        # MC_HAND_DEPTH = 0.125 (so hand depth < 0.5625) and a camera-space modelview.
+        hand_proj = U["gbufferProjection"].copy()
+        hand_proj[2, :] *= 0.125
+        eye = np.identity(4)
+        prog_for = {"entities": "gbuffers_entities", "beacon": "gbuffers_beaconbeam", "block": "gbuffers_block"}
+        for kind, prog in prog_for.items():
+            if kind in extras and prog in P:
+                Ue = dict(U)
+                Ue["entityColor"] = extras.get("entity_color", (0.0, 0.0, 0.0, 0.0))
+                self.geometry(P[prog], extras[kind], Ue, mv, U["gbufferProjection"])
+        if "damaged" in extras:
+            self.geometry(P["gbuffers_damagedblock"], extras["damaged"], U, mv, U["gbufferProjection"], blend=True,
+                          blend_func=(GL.GL_DST_COLOR, GL.GL_SRC_COLOR))
+        if "eyes" in extras:
+            self.geometry(P["gbuffers_spidereyes"], extras["eyes"], U, mv, U["gbufferProjection"], blend=True,
+                          blend_func=(GL.GL_ONE, GL.GL_ONE))
+        self.copy_depth(self.depth0, self.depth2, (self.w, self.h))  # depthtex2: no hand
+        if "hand" in extras:
+            self.geometry(P["gbuffers_hand"], extras["hand"], U, eye, hand_proj)
         self.copy_depth(self.depth0, self.depth1, (self.w, self.h))
-        self.copy_depth(self.depth0, self.depth2, (self.w, self.h))
         tick("gbuffers_terrain", t)
 
         for name in ("deferred", "deferred1", "deferred2", "deferred3", "deferred4"):
@@ -470,6 +494,12 @@ class Pipeline:
         self.geometry(P["gbuffers_water"], translucent, U, mv, U["gbufferProjection"], blend=True, cull=True)
         if weather is not None and "gbuffers_weather" in P:
             self.geometry(P["gbuffers_weather"], [weather], U, mv, U["gbufferProjection"], blend=True)
+        if "particles" in extras:
+            self.geometry(P["gbuffers_textured"], extras["particles"], U, mv, U["gbufferProjection"], blend=True)
+        if "hand_water" in extras:
+            self.geometry(P["gbuffers_hand_water"], extras["hand_water"], U, eye, hand_proj, blend=True, cull=True)
+        if "lines" in extras:
+            self.geometry(P["gbuffers_basic"], extras["lines"], U, mv, U["gbufferProjection"], blend=True)
         tick("gbuffers_water+weather", t)
 
         for i in [""] + [str(k) for k in range(1, 16)]:

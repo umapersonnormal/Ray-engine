@@ -370,6 +370,58 @@
         "composite6": 3.2229299999926297,
         "final": 26.74062000005506
       }
+    },
+    "15_extras_night": {
+      "description": "Extra: lava light, beacon beam, particles, entity with glowing eyes, hand + torch, held stained glass, block outline and cracks",
+      "seconds_total": 7.615288972854614,
+      "nan_or_inf_texels": 0,
+      "mean_luma": 71.3576244212963,
+      "flicker_mean_abs_diff_8bit": 0.8320097684860229,
+      "flicker_p99_5_8bit": 11.8,
+      "pass_ms_llvmpipe": {
+        "clear": 7.990827999975636,
+        "shadow": 117.77015650000067,
+        "prepare": 5.0242454999818165,
+        "gbuffers_terrain": 105.29317600000354,
+        "deferred": 16.19714849996967,
+        "deferred1": 9.370866000011802,
+        "deferred2": 31.632695500007912,
+        "gbuffers_water+weather": 4.642610000018976,
+        "composite": 26.313656999974455,
+        "composite1": 33.99754650001796,
+        "composite2": 20.603859999994256,
+        "composite3": 10.726189499990824,
+        "composite4": 7.073398500011763,
+        "composite5": 6.85594550000701,
+        "composite6": 2.8462814999841157,
+        "final": 22.462500499983662
+      }
+    },
+    "16_extras_day": {
+      "description": "Extra: same objects by day, entity hurt flash (entityColor)",
+      "seconds_total": 6.761946678161621,
+      "nan_or_inf_texels": 0,
+      "mean_luma": 93.39690719039352,
+      "flicker_mean_abs_diff_8bit": 0.8488862156867981,
+      "flicker_p99_5_8bit": 10.6,
+      "pass_ms_llvmpipe": {
+        "clear": 7.595954500004609,
+        "shadow": 106.71468850000565,
+        "prepare": 5.213434500006997,
+        "gbuffers_terrain": 104.18515449998722,
+        "deferred": 15.871059000005516,
+        "deferred1": 9.12081000001308,
+        "deferred2": 31.60157600001412,
+        "gbuffers_water+weather": 4.346826999977793,
+        "composite": 26.054249000026175,
+        "composite1": 33.78194449999228,
+        "composite2": 20.73745899997448,
+        "composite3": 10.657005000012987,
+        "composite4": 7.120757999956595,
+        "composite5": 6.78020549997882,
+        "composite6": 2.4597660000154065,
+        "final": 22.353882000032854
+      }
     }
   }
 }

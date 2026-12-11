@@ -17,7 +17,7 @@
 
 #include "/lib/wind.glsl"
 
-in vec4 mc_Entity;
+in vec3 mc_Entity;
 in vec2 mc_midTexCoord;
 
 out vec2 texcoord;

@@ -22,27 +22,29 @@ Renderizador: `llvmpipe (LLVM 20.1.2, 256 bits)` — resolução 1280×720, 16 q
 | `12_wet_surfaces` | Sun after rain: wet darkened materials, puddle reflections | 0 · 0.90 · 186 ms | 0 · 1.03 · 262 ms | 0 · 1.04 · 525 ms |
 | `14_underwater` | Extra: camera under water - Snell's window, total internal reflection, shafts | 0 · 1.28 · 189 ms | 0 · 0.96 · 216 ms | 0 · 0.97 · 417 ms |
 | `13_cloudscape` | Extra: volumetric cumulus clouds in the afternoon sky | 0 · 0.49 · 164 ms | 0 · 0.47 · 198 ms | 0 · 0.47 · 450 ms |
+| `15_extras_night` | Extra: lava light, beacon beam, particles, entity with glowing eyes, hand + torch, held stained glass, block outline and cracks | 0 · 0.66 · 163 ms | 0 · 0.83 · 193 ms | 0 · 0.79 · 387 ms |
+| `16_extras_day` | Extra: same objects by day, entity hurt flash (entityColor) | 0 · 0.79 · 162 ms | 0 · 0.85 · 192 ms | 0 · 0.85 · 389 ms |
 
 ## Custo médio por passagem (ms no llvmpipe, média dos cenários)
 
 | Passagem | PERFORMANCE | HIGH | ULTRA |
 |---|---|---|---|
-| clear *(geometria, CPU)* | 8.7 | 9.1 | 8.7 |
-| composite | 12.1 | 31.0 | 162.1 |
-| composite1 | 39.1 | 47.5 | 55.7 |
-| composite2 | 24.9 | 24.7 | 24.7 |
-| composite3 | 12.8 | 12.8 | 12.8 |
-| composite4 | 8.5 | 8.5 | 8.4 |
-| composite5 | 8.2 | 8.3 | 8.2 |
-| composite6 | 3.3 | 3.4 | 3.4 |
-| deferred | 12.0 | 21.0 | 103.5 |
-| deferred1 | 9.4 | 9.2 | 26.3 |
-| deferred2 | 25.7 | 37.2 | 38.9 |
-| final | 26.9 | 26.8 | 26.9 |
-| gbuffers_terrain *(geometria, CPU)* | 126.4 | 126.7 | 127.2 |
-| gbuffers_water+weather *(geometria, CPU)* | 11.6 | 11.8 | 12.5 |
-| prepare | 6.0 | 6.0 | 5.9 |
-| shadow *(geometria, CPU)* | 137.1 | 133.3 | 163.8 |
+| clear *(geometria, CPU)* | 8.6 | 8.9 | 8.5 |
+| composite | 11.8 | 30.4 | 158.6 |
+| composite1 | 38.5 | 45.8 | 53.3 |
+| composite2 | 24.4 | 24.2 | 24.2 |
+| composite3 | 12.6 | 12.5 | 12.6 |
+| composite4 | 8.3 | 8.3 | 8.2 |
+| composite5 | 8.1 | 8.1 | 8.0 |
+| composite6 | 3.3 | 3.3 | 3.3 |
+| deferred | 11.6 | 20.4 | 100.9 |
+| deferred1 | 9.4 | 9.2 | 26.4 |
+| deferred2 | 25.3 | 36.5 | 38.1 |
+| final | 26.4 | 26.3 | 26.3 |
+| gbuffers_terrain *(geometria, CPU)* | 124.2 | 124.0 | 124.3 |
+| gbuffers_water+weather *(geometria, CPU)* | 10.7 | 10.9 | 11.5 |
+| prepare | 5.9 | 5.9 | 5.7 |
+| shadow *(geometria, CPU)* | 132.1 | 130.7 | 162.7 |
 
 ## Dimensões (programas `world-1/` e `world1/`, perfil HIGH)
 

@@ -370,6 +370,58 @@
         "composite6": 3.4205659999315685,
         "final": 27.00893950009231
       }
+    },
+    "15_extras_night": {
+      "description": "Extra: lava light, beacon beam, particles, entity with glowing eyes, hand + torch, held stained glass, block outline and cracks",
+      "seconds_total": 10.90288257598877,
+      "nan_or_inf_texels": 0,
+      "mean_luma": 66.8252611400463,
+      "flicker_mean_abs_diff_8bit": 0.6579577565193176,
+      "flicker_p99_5_8bit": 6.8,
+      "pass_ms_llvmpipe": {
+        "clear": 7.885215000044354,
+        "shadow": 104.41604799999027,
+        "prepare": 5.034333999986984,
+        "gbuffers_terrain": 109.5387225000195,
+        "deferred": 8.666402000017115,
+        "deferred1": 9.488312000001997,
+        "deferred2": 22.819419000001062,
+        "gbuffers_water+weather": 4.561099000000013,
+        "composite": 9.610301000009258,
+        "composite1": 35.00313699998969,
+        "composite2": 21.013778500019953,
+        "composite3": 11.308623499985515,
+        "composite4": 7.30540349999842,
+        "composite5": 6.9746675000033065,
+        "composite6": 2.787952999966592,
+        "final": 22.97616700002436
+      }
+    },
+    "16_extras_day": {
+      "description": "Extra: same objects by day, entity hurt flash (entityColor)",
+      "seconds_total": 6.099532127380371,
+      "nan_or_inf_texels": 0,
+      "mean_luma": 94.61459997106482,
+      "flicker_mean_abs_diff_8bit": 0.7887459635734558,
+      "flicker_p99_5_8bit": 10.2,
+      "pass_ms_llvmpipe": {
+        "clear": 7.79341299997327,
+        "shadow": 89.61103299998285,
+        "prepare": 4.961984999994229,
+        "gbuffers_terrain": 108.61816499999577,
+        "deferred": 9.059726999993245,
+        "deferred1": 9.365929000011874,
+        "deferred2": 22.1954769999968,
+        "gbuffers_water+weather": 4.445692500013365,
+        "composite": 9.676244000019096,
+        "composite1": 34.449180999985174,
+        "composite2": 21.205043999998452,
+        "composite3": 11.290407500013089,
+        "composite4": 7.2669779999898765,
+        "composite5": 7.032450999986395,
+        "composite6": 2.9833235000182867,
+        "final": 22.834012000004122
+      }
     }
   }
 }

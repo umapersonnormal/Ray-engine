@@ -16,7 +16,7 @@ superfícies molhadas e poças, e pós-processamento cinematográfico (TAA, bloo
 > Minecraft com o Iris** neste ambiente (sem GPU e sem acesso aos servidores da Mojang/Modrinth). Veja
 > [docs/LIMITATIONS.md](docs/LIMITATIONS.md) antes de publicar.
 
-Resultados dos testes (14 cenários × 3 perfis + Nether/End, 0 NaN/Inf, cintilação média ≤ 1,3/255):
+Resultados dos testes (16 cenários × 3 perfis + Nether/End, 0 NaN/Inf, cintilação média ≤ 1,3/255):
 [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) · comparação de perfis:
 [docs/screenshots/profiles_comparison.jpg](docs/screenshots/profiles_comparison.jpg)
 
@@ -54,7 +54,7 @@ vanilla é usado como dado de entrada).
 | GI / volumetria / nuvens | meia resolução | meia resolução | resolução total |
 
 Todas as opções podem ser ajustadas individualmente (menus *Iluminação, Sombras, GI, Água, Atmosfera, Nuvens,
-Materiais, Vegetação, Câmera, Desempenho*). Idiomas: português (pt_BR) e inglês (en_US).
+Materiais, Vegetação, Câmera, Desempenho*). Idiomas: português (pt_br) e inglês (en_us).
 
 ## O que está implementado (resumo)
 
@@ -93,7 +93,7 @@ Detalhes técnicos de cada efeito em [docs/EFFECTS.md](docs/EFFECTS.md).
 shaders/                 o shaderpack (vai para o ZIP)
   shaders.properties     perfis, menus, uniform customizado, opções do Iris
   block.properties       ids de material (gerado)
-  lang/                  pt_BR.lang, en_US.lang (gerados)
+  lang/                  pt_br.lang, en_us.lang (gerados)
   lib/                   módulos GLSL reutilizáveis
   program/               implementação de cada programa
   *.vsh/*.fsh            wrappers (overworld); world-1/ (Nether); world1/ (End)

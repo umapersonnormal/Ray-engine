@@ -18,7 +18,7 @@
 #include "/lib/wind.glsl"
 #include "/lib/jitter.glsl"
 
-in vec4 mc_Entity;
+in vec3 mc_Entity;
 in vec2 mc_midTexCoord;
 in vec4 at_tangent;
 
