@@ -57,6 +57,24 @@ def main():
             row.append(f"{sum(vals) / len(vals):.1f}")
         tag = " *(geometria, CPU)*" if k in GEOMETRY else ""
         lines.append(f"| {k}{tag} | " + " | ".join(row) + " |")
+    # other dimensions (same test world rendered with the world-1 / world1 programs)
+    dims = [("DIMENSION_world-1", "Nether (world-1)"), ("DIMENSION_world1", "End (world1)")]
+    dim_lines = []
+    for folder, label in dims:
+        path = os.path.join(RES, folder, "report.json")
+        if not os.path.exists(path):
+            continue
+        r = json.load(open(path))
+        for s, d in r["scenes"].items():
+            dim_lines.append(f"| {label} | `{s}` | {d['nan_or_inf_texels']} | {d['flicker_mean_abs_diff_8bit']:.2f} |")
+            png = os.path.join(RES, folder, f"{s}.png")
+            if os.path.exists(png):
+                tag = "nether" if "-1" in folder else "end"
+                os.makedirs(os.path.join(ROOT, "docs", "screenshots"), exist_ok=True)
+                Image.open(png).convert("RGB").save(os.path.join(ROOT, "docs", "screenshots", f"{tag}_{s}.jpg"), quality=88)
+    if dim_lines:
+        lines += ["", "## Dimensões (programas `world-1/` e `world1/`, perfil HIGH)", "",
+                  "| Dimensão | Cenário | NaN/Inf | Cintilação |", "|---|---|---|---|"] + dim_lines
     with open(os.path.join(ROOT, "docs", "TEST_RESULTS.md"), "w") as fh:
         fh.write("\n".join(lines) + "\n")
 

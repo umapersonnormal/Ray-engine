@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 /tmp/
+# raw harness renders (JPEG copies are kept in docs/screenshots)
+test-results/**/*.png
