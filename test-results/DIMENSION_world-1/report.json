@@ -1,0 +1,89 @@
+{
+  "profile": "HIGH",
+  "resolution": [
+    1280,
+    720
+  ],
+  "frames": 12,
+  "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "scenes": {
+    "01_forest_sunlight": {
+      "description": "Forest in late-morning sun: PCSS shadows, leaf SSS, SSGI bounce",
+      "seconds_total": 7.5768654346466064,
+      "nan_or_inf_texels": 0,
+      "mean_luma": 76.16290690104167,
+      "flicker_mean_abs_diff_8bit": 0.6353904843330384,
+      "flicker_p99_5_8bit": 9.2,
+      "pass_ms_llvmpipe": {
+        "clear": 10.750974500069788,
+        "shadow": 6.353681999826222,
+        "prepare": 2.642907499875946,
+        "gbuffers_terrain": 240.81026399994698,
+        "deferred": 19.64113099984388,
+        "deferred1": 13.205782999875737,
+        "deferred2": 15.060338500234138,
+        "gbuffers_water+weather": 7.9965879999690515,
+        "composite": 1.8805960000918276,
+        "composite1": 18.337079000048107,
+        "composite2": 25.444312499985244,
+        "composite3": 13.02615200006585,
+        "composite4": 8.485538000059023,
+        "composite5": 8.206938500052274,
+        "composite6": 3.677289000052042,
+        "final": 27.189551500214293
+      }
+    },
+    "06_house_lights_night": {
+      "description": "House with glowstone and torches at night",
+      "seconds_total": 3.3541388511657715,
+      "nan_or_inf_texels": 0,
+      "mean_luma": 85.71695203993056,
+      "flicker_mean_abs_diff_8bit": 0.5990629434585572,
+      "flicker_p99_5_8bit": 5.6,
+      "pass_ms_llvmpipe": {
+        "clear": 8.965221499920517,
+        "shadow": 6.21053650002068,
+        "prepare": 2.2765834999063372,
+        "gbuffers_terrain": 110.61841900004765,
+        "deferred": 12.333067999861669,
+        "deferred1": 11.006212999973286,
+        "deferred2": 13.062136500138877,
+        "gbuffers_water+weather": 2.808650000133639,
+        "composite": 1.5929875000892935,
+        "composite1": 16.64811650016418,
+        "composite2": 24.925517500150818,
+        "composite3": 13.03712250000899,
+        "composite4": 8.40132099983748,
+        "composite5": 8.389194500068697,
+        "composite6": 3.3387329999641224,
+        "final": 27.499507000129597
+      }
+    },
+    "10_rain": {
+      "description": "Rain: overcast sky, wet surfaces, puddles, ripples, fog",
+      "seconds_total": 3.605649471282959,
+      "nan_or_inf_texels": 0,
+      "mean_luma": 88.48746708622686,
+      "flicker_mean_abs_diff_8bit": 0.5575168609619141,
+      "flicker_p99_5_8bit": 4.0,
+      "pass_ms_llvmpipe": {
+        "clear": 8.79351949993179,
+        "shadow": 5.962589000318985,
+        "prepare": 2.3654180001813074,
+        "gbuffers_terrain": 105.2676385002087,
+        "deferred": 9.472436000123707,
+        "deferred1": 8.965990499973486,
+        "deferred2": 10.830132500132095,
+        "gbuffers_water+weather": 30.608172500251385,
+        "composite": 1.548197999909462,
+        "composite1": 17.700990500088665,
+        "composite2": 24.76616900003137,
+        "composite3": 12.812642499966387,
+        "composite4": 8.262771999852703,
+        "composite5": 8.179477499879795,
+        "composite6": 3.4917445000246516,
+        "final": 27.18243000003895
+      }
+    }
+  }
+}
